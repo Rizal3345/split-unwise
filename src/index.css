@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Light mode design tokens */
+  --color-surface: #ffffff;
+  --color-on-surface: #0f172a;
+  --color-surface-variant: #f1f5f9;
+  --color-on-surface-variant: #475569;
+  --color-surface-bright: #ffffff;
+  --color-surface-dim: #f1f5f9;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f8fafc;
+  --color-surface-container: #f1f5f9;
+  --color-surface-container-high: #e2e8f0;
+  --color-surface-container-highest: #cbd5e1;
+  --color-background: #ffffff;
+  --color-on-background: #0f172a;
+
+  --color-primary: #124af0;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #dbeafe;
+  --color-on-primary-container: #1e3a8a;
+
+  --color-secondary: #059669;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #d1fae5;
+  --color-on-secondary-container: #064e3b;
+
+  --color-tertiary: #c2410c;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ffedd5;
+  --color-on-tertiary-container: #7c2d12;
+
+  --color-error: #ef4444;
+  --color-on-error: #ffffff;
+
+  --color-outline: #64748b;
+  --color-outline-variant: #cbd5e1;
+}
+
+/* ============================================================
+   BASE: Light mode explicit CSS variable overrides on :root
+============================================================ */
+@layer base {
+  :root {
+    --color-surface: #ffffff;
+    --color-on-surface: #0f172a;
+    --color-surface-variant: #f1f5f9;
+    --color-on-surface-variant: #475569;
+    --color-surface-bright: #ffffff;
+    --color-surface-dim: #f1f5f9;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f8fafc;
+    --color-surface-container: #f1f5f9;
+    --color-surface-container-high: #e2e8f0;
+    --color-background: #ffffff;
+    --color-on-background: #0f172a;
+    --color-outline: #64748b;
+    --color-outline-variant: #cbd5e1;
+    --color-primary: #124af0;
+    --color-secondary: #059669;
+    --color-error: #ef4444;
+  }
+
+  /* Dark mode overrides */
+  .dark {
+    --color-surface: #0f172a;
+    --color-on-surface: #f1f5f9;
+    --color-surface-variant: #1e293b;
+    --color-on-surface-variant: #94a3b8;
+    --color-surface-bright: #1e293b;
+    --color-surface-dim: #0f172a;
+    --color-surface-container-lowest: #020617;
+    --color-surface-container-low: #0f172a;
+    --color-surface-container: #1e293b;
+    --color-surface-container-high: #334155;
+    --color-surface-container-highest: #475569;
+    --color-background: #0f172a;
+    --color-on-background: #f1f5f9;
+    --color-outline: #94a3b8;
+    --color-outline-variant: #334155;
+    --color-primary: #3b82f6;
+    --color-secondary: #10b981;
+    --color-error: #f87171;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased transition-colors duration-300;
+  }
+
+  /* Ensure all inputs/selects inherit theme colors */
+  input, select, textarea {
+    color: var(--color-on-surface);
+    background-color: var(--color-surface-container);
+  }
+
+  input::placeholder {
+    color: var(--color-outline);
+    opacity: 0.6;
+  }
+
+  option {
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
+  }
+}
+
+/* ============================================================
+   GLASS CARD UTILITY
+============================================================ */
+.glass-card {
+  background-color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--color-outline-variant) 30%, transparent);
+}
+
+/* ============================================================
+   SAFE-AREA BOTTOM PADDING
+============================================================ */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 8px);
+}
