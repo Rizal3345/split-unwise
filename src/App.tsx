@@ -14,7 +14,7 @@ import {
   CheckCircle2, AlertCircle, Loader2, ShieldCheck, Landmark
 } from 'lucide-react';
 import { Screen, Expense, Settlement, Group } from './types';
-import { supabase } from './lib/supabase';
+import { supabase, isSupabaseConfigured } from './lib/supabase';
 import { User } from '@supabase/supabase-js';
 import { splitBillService } from './lib/splitBillService';
 import { translations, Lang } from './lib/translations';
@@ -70,6 +70,13 @@ function AuthPage({ isDarkMode, onToggleDarkMode, onLoginSuccess, lang, onToggle
     setErrorMsg('');
 
     try {
+      if (!isSupabaseConfigured) {
+        throw new Error(
+          lang === 'id'
+            ? 'Konfigurasi Supabase tidak ditemukan atau salah! Pastikan Anda telah memasukkan VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di dashboard environment variables Vercel, lalu lakukan REDEPLOY.'
+            : 'Supabase configuration is missing or invalid! Please ensure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are set in your Vercel environment variables, and trigger a REDEPLOY.'
+        );
+      }
       if (isLogin) {
         const { data, error } = await supabase.auth.signInWithPassword({
           email: email.trim(),
@@ -353,6 +360,10 @@ export default function App() {
 
   // Auth & initial load
   useEffect(() => {
+    if (!isSupabaseConfigured) {
+      resolveInitialScreen(null);
+      return;
+    }
     supabase.auth.getSession().then(({ data: { session } }) => {
       const u = session?.user ?? null;
       setUser(u);
@@ -371,7 +382,7 @@ export default function App() {
   // ---- REAL-TIME SYNC: Supabase Realtime + polling fallback ----
   useEffect(() => {
     const code = splitBillService.getCurrentGroupCode();
-    if (!code || !user) return;
+    if (!code || !user || !isSupabaseConfigured) return;
 
     // 1. Supabase Realtime subscription — fires instantly on any DB change
     const channel = supabase
